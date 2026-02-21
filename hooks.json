@@ -1,0 +1,17 @@
+[
+  {
+    "id": "github-pull",
+    "execute-command": "/etc/webhook/redeploy.sh",
+    "command-working-directory": "/vault",
+    "trigger-rule": {
+      "match": {
+        "type": "payload-hmac-sha256",
+        "secret": "KZ5SodW1eZi7imcK6IvTOKZl",
+        "parameter": {
+          "source": "header",
+          "name": "X-Hub-Signature-256"
+        }
+      }
+    }
+  }
+]

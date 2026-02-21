@@ -1,0 +1,27 @@
+services:
+ quartz:
+   image: vasujain275/dockerized-quartz:latest
+   container_name: quartz-info
+   environment:
+     - BUILD_UPDATE_DELAY=300
+     - GIT_REPO=https://github.com/Team-1710-Informatics/quartz-documentation
+     - GIT_BRANCH=programming
+     - AUTO_REBUILD=true
+     - REBUILD_WEBHOOK_SECRET=Ca7Y5Mda5DTv0pM7zz7bgJ46GGsxfg1P
+   volumes:
+     - ./vault:/vault:ro
+   restart: unless-stopped
+   networks:
+     - pangolin
+ webhook:
+   build: .
+   volumes:
+      - ./redeploy.sh:/etc/webhook/redeploy.sh        # hooks config + script
+      - ./hooks.json:/etc/webhook/hooks.json
+      - ./vault:/vault       # bind mount where repo lives
+   command: -verbose -hooks=/etc/webhook/hooks.json -hotreload
+   networks:
+     - pangolin
+networks:
+ pangolin:
+   external: true
